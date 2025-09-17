@@ -52,8 +52,8 @@ build.gradle # Configurações do Gradle
 ---
 
 ## ⚙️ Requisitos
-- **Java** 11 ou superior  
-- **Grails** 5.x  
+- **Java** 8 ou superior  
+- **Grails** 3.x  
 - **MySQL** em execução  
 - Gradle (embutido no Grails)
 
