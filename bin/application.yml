@@ -1,0 +1,106 @@
+---
+grails:
+  profiles:
+    reload:
+      enabled: true
+  codegen:
+    defaultPackage: escolaapp
+  spring:
+    transactionManagement:
+      proxies: false
+  gorm:
+    reactor:
+      # se true, GORM eventos publicam no Spring Reactor
+      events: false
+  mime:
+    disable:
+      accept:
+        header:
+          userAgents:
+            - Gecko
+            - WebKit
+            - Presto
+            - Trident
+    types:
+      html:
+        - text/html
+        - application/xhtml+xml
+      xml:
+        - text/xml
+        - application/xml
+      text:
+        - text/plain
+      js:
+        - text/javascript
+      rss:
+        - application/rss+xml
+      atom:
+        - application/atom+xml
+      css:
+        - text/css
+      csv:
+        - text/csv
+      json:
+        - application/json
+        - text/json
+      form:
+        - application/x-www-form-urlencoded
+      multipartForm:
+        - multipart/form-data
+      all:
+        - "*/*"
+
+  urlmapping:
+    cache:
+      maxsize: 1000
+
+  controllers:
+    defaultScope: singleton
+
+  converters:
+    encoding: UTF-8
+
+  views:
+    default:
+      codec: html
+    gsp:
+      encoding: UTF-8
+      htmlcodec: xml
+      codecs:
+        expression: html
+        scriptlets: html
+        taglib: none
+        staticparts: none
+  cors:
+        enabled: true
+        url.pattern: '/**'
+        allowed.origins: '*'
+        allowed.methods: GET, POST, PUT, DELETE, OPTIONS
+        allowed.headers: '*'
+        exposed.headers: '*'
+        allow.credentials: true
+
+dataSource:
+  pooled: true
+  driverClassName: com.mysql.cj.jdbc.Driver
+  username: userGrails
+  password: "Miguelsiloe.0809"
+  dbCreate: update
+  url: jdbc:mysql://localhost:3306/escola_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+  properties:
+    hibernate:
+      dialect: org.hibernate.dialect.MySQL8Dialect
+
+environments:
+  development:
+    dataSource:
+      dbCreate: update
+      url: jdbc:mysql://localhost:3306/escola_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+  test:
+    dataSource:
+      dbCreate: update
+      url: jdbc:mysql://localhost:3306/escola_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+  production:
+    dataSource:
+      dbCreate: update
+      url: jdbc:mysql://localhost:3306/escola_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
